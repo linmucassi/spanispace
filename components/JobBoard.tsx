@@ -67,18 +67,21 @@ const JobBoard: React.FC<JobBoardProps> = ({ initialJobs, initialSearch = '' }) 
 
   return (
     <div className="pt-8 pb-16 px-4 max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      {/* The heading and the filters sit side by side from the large breakpoint
+          only. On a tablet the three filters need 624px on their own, and beside
+          the heading they pushed the page wider than the screen. */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
         <div>
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink-900 md:text-4xl">{t('jobs.title')}</h2>
           <p className="text-ink-500 mt-2">{t('jobs.subtitle')}</p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-2 md:shrink-0">
+        <div className="flex flex-col sm:flex-row gap-2 lg:shrink-0">
           <input
             type="text"
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder={t('jobs.searchPlaceholder')}
-            className="bg-white border border-white shadow-sm rounded-full px-4 py-2.5 text-sm text-ink-900 placeholder-ink-400 sm:flex-1 md:flex-none md:w-64 hover:border-ink-300 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+            className="bg-white border border-white shadow-sm rounded-full px-4 py-2.5 text-sm text-ink-900 placeholder-ink-400 sm:flex-1 lg:flex-none lg:w-64 hover:border-ink-300 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
             aria-label={t('jobs.searchPlaceholder')}
           />
           <Select
