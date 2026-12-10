@@ -130,8 +130,11 @@ const Navbar: React.FC = () => {
             />
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden items-center gap-1 rounded-full bg-ink-100/60 p-1 md:flex">
+          {/* Desktop Nav, from the large breakpoint. The full bar (logo, five links,
+              language, theme, Login, Get Started) needs about 980px, so on a tablet
+              it squeezed the logo to nothing and pushed Get Started off the bar.
+              Below that the menu button takes over, as on a phone. */}
+          <div className="hidden items-center gap-1 rounded-full bg-ink-100/60 p-1 lg:flex">
             {navItems.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + '/');
               return (
@@ -201,13 +204,13 @@ const Navbar: React.FC = () => {
               <>
                 <Link
                   href="/login"
-                  className="hidden md:inline-block text-sm font-semibold text-ink-700 hover:text-brand-600 transition-colors"
+                  className="hidden lg:inline-block text-sm font-semibold text-ink-700 hover:text-brand-600 transition-colors"
                 >
                   {t('nav.login')}
                 </Link>
                 <Link
                   href="/register"
-                  className="hidden md:inline-block rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition-colors hover:bg-brand-700"
+                  className="hidden lg:inline-block rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition-colors hover:bg-brand-700"
                 >
                   Get Started
                 </Link>
@@ -216,7 +219,7 @@ const Navbar: React.FC = () => {
 
             {/* Mobile hamburger */}
             <button
-              className="flex h-10 w-10 flex-col items-center justify-center rounded-full transition-colors hover:bg-ink-100 md:hidden"
+              className="flex h-10 w-10 flex-col items-center justify-center rounded-full transition-colors hover:bg-ink-100 lg:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             >
@@ -236,7 +239,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="panel mx-auto mt-2 max-w-7xl md:hidden">
+        <div className="panel mx-auto mt-2 max-w-7xl lg:hidden">
           <div className="space-y-1 p-3">
             {navItems.map((item) => (
               <Link

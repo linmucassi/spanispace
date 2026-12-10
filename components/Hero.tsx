@@ -43,9 +43,12 @@ const Hero: React.FC<{
     // palette inside, so the white glass cards read the same either way).
     <section className="theme-static space-backdrop relative overflow-hidden rounded-b-[2.5rem]">
       <SpaceCanvas />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-32 pt-32 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8 lg:pb-28 lg:pt-40">
+      {/* grid-cols-1 and min-w-0 keep the column at the screen's width. Without
+          them the column grows to the longest job title in the list below (the
+          titles do not wrap), and the section clips whatever runs past the edge. */}
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pb-32 pt-32 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8 lg:pb-28 lg:pt-40">
         {/* Pitch */}
-        <div>
+        <div className="min-w-0">
           <Link
             href="/candidate/cv-audit"
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pl-1 pr-3 text-xs font-semibold text-ink-100 backdrop-blur"
@@ -92,7 +95,7 @@ const Hero: React.FC<{
         </div>
 
         {/* Live collage */}
-        <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+        <div className="relative mx-auto w-full min-w-0 max-w-lg lg:max-w-none">
           <div className="panel-glass bg-white/95 p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
